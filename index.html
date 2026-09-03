@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Car Rental</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- الهيدر الموحد لجميع الأقسام -->
+    <header class="site-header">
+      <a class="Logo-link" href="#home" data-view="home">
+        <h2 class="Logo">Logo</h2>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#home" data-view="home">Home</a>
+        <a href="#fleet" data-view="fleet">Services</a>
+        <a href="#about" data-view="about">About</a>
+        <button class="btnLogin-popup" id="authBtn" type="button">Log-in</button>
+      </nav>
+    </header>
+
+    <!-- SECTION: HOME -->
+    <section class="view-section" id="view-home">
+      <div class="wrapper">
+        <span class="icon-close"><ion-icon name="close"></ion-icon></span>
+        <div class="form-box login">
+          <h2>Log-in</h2>
+          <form id="loginForm">
+            <div class="input-box">
+              <span class="icon"><ion-icon name="person"></ion-icon></span>
+              <input name="user_name" type="text" required />
+              <label>User Name</label>
+            </div>
+            <div class="input-box">
+              <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+              <input name="password" type="password" required />
+              <label>Password</label>
+            </div>
+            <button type="submit" value="login" class="btn">Log-in</button>
+            <div class="login-register">
+              <p><a href="#" class="register-link">Sign-up</a></p>
+            </div>
+          </form>
+        </div>
+        <div class="form-box register">
+          <h2>Sign-up</h2>
+          <form id="signupForm">
+            <div class="input-box">
+              <span class="icon"><ion-icon name="person"></ion-icon></span>
+              <input name="user_name2" type="text" required />
+              <label>User Name</label>
+            </div>
+            <div class="input-box">
+              <span class="icon"><ion-icon name="mail"></ion-icon></span>
+              <input name="email2" type="email" required />
+              <label>Email</label>
+            </div>
+            <div class="input-box">
+              <span class="icon"><ion-icon name="lock-closed"></ion-icon></span>
+              <input name="password2" type="password" required />
+              <label>Password</label>
+            </div>
+            <button type="submit" value="Signup" class="btn">Signup</button>
+            <div class="login-register">
+              <p><a href="#" class="login-link">Log-in</a></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION: FLEET -->
+    <section class="view-section hidden" id="view-fleet">
+      <main class="main-content">
+        <section class="frame">
+          <h1 id="welcomeMessage">Welcome Dear Customer</h1>
+          <p>Get Ready to Hit the Road. Welcome to our car rental portal!</p>
+        </section>
+        <section class="container2">
+          <form data-car="Elantra">
+            <div class="Card">
+              <div class="Card-imge car-1"></div>
+              <h1>Elantra</h1>
+              <button type="submit" class="btn-animated">
+                <span class="transition"></span>
+                <span class="gradient"></span>
+                <span class="label">Rent</span>
+              </button>
+            </div>
+          </form>
+          <form data-car="Subaru">
+            <div class="Card">
+              <div class="Card-imge car-3"></div>
+              <h1>Subaru</h1>
+              <button type="submit" class="btn-animated">
+                <span class="transition"></span>
+                <span class="gradient"></span>
+                <span class="label">Rent</span>
+              </button>
+            </div>
+          </form>
+          <form data-car="GTR">
+            <div class="Card">
+              <div class="Card-imge car-2"></div>
+              <h1>GTR</h1>
+              <button type="submit" class="btn-animated">
+                <span class="transition"></span>
+                <span class="gradient"></span>
+                <span class="label">Rent</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </section>
+
+    <!-- SECTION: ABOUT -->
+    <section class="view-section hidden" id="view-about">
+      <div class="glass-card">
+        <h1>About Us</h1>
+        <p class="desc">
+          We are a team of students who developed this Web Programming project.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              
+              
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Faris Yahya Ghazwani</td>
+              
+            </tr>
+            <tr>
+              <td>Eyad Eesa Makhaha</td>
+              
+            </tr>
+            <tr>
+              <td>Mohammed Ashyab Qaisi</td>
+              
+            </tr>
+             <tr>
+              <td>5zf</td>
+              
+            </tr>
+           
+          </tbody>
+        </table>
+        <a href="#home" data-view="home" class="back-btn">← Back to Main Page</a>
+      </div>
+    </section>
+
+    <!-- SECTION: RENTAL -->
+    <section class="view-section hidden rental-view" id="view-rental">
+      <a href="#fleet" data-view="fleet" class="spa-back-nav">← Back to Fleet</a>
+      <div class="frame">
+        <form id="rentForm">
+          <input type="hidden" name="car" id="selectedCar" value="Elantra" />
+          <h1 id="rentalCarName">Elantra</h1>
+          <label for="rentDays">Number of Days:</label>
+          <input
+            name="in"
+            type="number"
+            id="rentDays"
+            min="1"
+            value="1"
+            required
+          />
+          <p id="priceDisplay">Total Price: 150 SAR</p>
+          <p
+            class="form-warning"
+            id="rentalWarning"
+            role="alert"
+            aria-live="polite"
+          ></p>
+          <div class="rental-action-wrap">
+            <button type="submit" class="btn-rent btn-animated">
+              <span class="transition"></span>
+              <span class="gradient"></span>
+              <span class="label">Confirm Rent</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECTION: INVOICE -->
+    <section class="view-section hidden" id="view-invoice">
+      <main class="invoice">
+        <h1>Rental Invoice</h1>
+        <p class="greeting" id="greeting">Thank you for your booking.</p>
+        <section class="details" aria-label="Booking details">
+          <div class="row">
+            <span class="label">Customer</span>
+            <span class="value" id="customer">Customer</span>
+          </div>
+          <div class="row">
+            <span class="label">Car</span>
+            <span class="value" id="car">No booking selected</span>
+          </div>
+          <div class="row">
+            <span class="label">Rental days</span>
+            <span class="value" id="days">0</span>
+          </div>
+        </section>
+        <p class="total">Total: <span id="price">0</span> SAR</p>
+        <div class="invoice-actions">
+          <a href="#fleet" data-view="fleet">Book Another Car</a>
+          <button id="printInvoice" type="button">Print Invoice</button>
+        </div>
+      </main>
+    </section>
+
+    <script src="script.js"></script>
+    <script
+      type="module"
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"
+    ></script>
+    <script
+      nomodule
+      src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"
+    ></script>
+  </body>
+</html>

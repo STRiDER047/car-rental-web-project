@@ -1,0 +1,595 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif !important;
+}
+
+:root {
+  --main-bg-color: rgb(233, 237, 242);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-dark: rgba(0, 0, 0, 0.65);
+  --accent: #4fa7de;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: #000;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.view-section {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ===================================================
+   1. HEADER & NAVIGATION
+   =================================================== */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 6%;
+  background: transparent;
+}
+
+.Logo-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.Logo {
+  margin: 0;
+  color: #fff;
+  font-size: 2em;
+  font-weight: 700;
+  user-select: none;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.navigation a:not(.btnLogin-popup) {
+  position: relative;
+  color: #fff;
+  background: transparent;
+  font-size: 1.1em;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 30px;
+}
+
+.navigation a:not(.btnLogin-popup)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  border-radius: 5px;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.5s;
+}
+
+.navigation a:not(.btnLogin-popup):hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.btnLogin-popup {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 130px;
+  height: 50px;
+  margin-left: 35px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  color: #fff;
+  background: transparent;
+  cursor: pointer;
+  font-size: 1.1em;
+  font-weight: 500;
+  text-decoration: none;
+  transition: 0.4s ease;
+}
+
+.btnLogin-popup:hover {
+  background: #fff;
+  color: #162938;
+}
+
+/* ===================================================
+   2. HOME VIEW
+   =================================================== */
+#view-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: #000 url("Cars/car10.jpg") no-repeat center bottom 15%;
+  background-size: 100% auto;
+}
+
+/* ===================================================
+   3. AUTH MODAL
+   =================================================== */
+.wrapper {
+  position: relative;
+  width: 400px;
+  height: 400px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(35, 96, 153, 0.301);
+  border-radius: 20px;
+  background: transparent;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  transform: scale(0);
+  transition: transform 0.5s ease, height 0.2s ease;
+  z-index: 100;
+}
+
+.wrapper.active-popup { transform: scale(1); }
+.wrapper.active { height: 600px; }
+.wrapper .form-box { width: 100%; padding: 40px; }
+.wrapper .form-box.login { transform: translateX(0); transition: transform 0.18s ease; }
+.wrapper.active .form-box.login { transform: translateX(-400px); transition: none; }
+.wrapper .form-box.register { position: absolute; transform: translate(400px); transition: none; }
+.wrapper.active .form-box.register { transform: translateX(0); transition: transform 0.18s ease; }
+
+.wrapper .icon-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 45px;
+  height: 45px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom-left-radius: 20px;
+  color: #fff;
+  background: #111f2b;
+  cursor: pointer;
+  font-size: 2em;
+}
+
+.form-box h2 {
+  color: var(--main-bg-color);
+  font-size: 2em;
+  text-align: center;
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 30px 0;
+  border-bottom: 2px solid #000;
+}
+
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  color: var(--main-bg-color);
+  font-size: 1em;
+  font-weight: 500;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: 0.5s;
+}
+
+.input-box input:focus ~ label,
+.input-box input:valid ~ label { top: -5px; }
+.input-box input { width: 100%; height: 100%; border: 0; outline: 0; color: #fff; background: transparent; font-size: 1em; }
+.input-box .icon { position: absolute; right: 8px; color: var(--main-bg-color); font-size: 1.2em; line-height: 57px; }
+
+.btn {
+  position: relative;
+  width: 100%;
+  height: 45px;
+  overflow: hidden;
+  padding: 0.1em 2em;
+  border: 2px solid #162138;
+  border-radius: 12px;
+  color: #1037b8;
+  background: var(--main-bg-color);
+  box-shadow: 0 2px 0 2px #000;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.btn::before {
+  position: absolute;
+  top: 50%;
+  width: 270px;
+  height: 100%;
+  background: rgb(26, 22, 22);
+  content: "";
+  transform: skewX(30deg) translate(-150%, -50%);
+  transition: all 0.5s;
+}
+
+.btn:hover { color: #000; background: rgba(28, 185, 190, 0.5); box-shadow: 0 2px 0 2px #0e0042; }
+.btn:hover::before { transform: skewX(30deg) translate(150%, -50%); transition-delay: 0.1s; }
+.btn:active { transform: scale(0.9); }
+.login-register { margin: 25px 0 10px; color: var(--main-bg-color); font-size: 1em; font-weight: 500; text-align: center; }
+.login-register a { color: rgb(13, 28, 43); font-weight: 600; text-decoration: none; }
+.login-register a:hover { text-decoration: underline; }
+
+/* ===================================================
+   4. FLEET VIEW
+   =================================================== */
+#view-fleet {
+  padding: 160px 20px 50px; 
+  background: #000 url("Cars/Lambo.jpg") no-repeat center center;
+  background-size: cover;
+  color: #fff;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.frame {
+  width: 90%;
+  max-width: 550px;
+  padding: 24px 30px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.frame h1 { margin-bottom: 8px; color: #fff; font-size: 1.7rem; font-weight: 700; }
+.frame p { color: #ccc; font-size: 0.95rem; }
+
+.container2 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 440px; 
+}
+
+.Card {
+  width: 270px;
+  height: 310px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.Card:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-8px);
+}
+
+.Card-imge {
+  width: 100%;
+  height: 165px;
+  background-position: center;
+  background-size: cover;
+  border-radius: 15px 15px 0 0;
+}
+
+.car-1 { background-image: url("Cars/Elantra.jpg"); }
+.car-2 { background-image: url("Cars/Cressida.jpg"); }
+.car-3 { background-image: url("Cars/car10.jpg"); }
+
+.Card h1 {
+  margin: 14px 0 12px;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* ===================================================
+   5. NEW EXPANDING GLOW BUTTON (Rent & Confirm)
+   =================================================== */
+button.btn-animated,
+.Card button,
+.rental-view button.btn-rent {
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  padding: 0.7em 2.2em;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.6em;
+  cursor: pointer;
+  min-width: 130px;
+  height: 44px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.1s ease;
+}
+
+.Card button {
+  margin-top: auto;
+  margin-bottom: 20px;
+}
+
+button.btn-animated .gradient {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  left: 0;
+  top: 0;
+  border-radius: 0.6em;
+  background-image: linear-gradient(
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0),
+    rgba(0, 0, 0, 0.3)
+  );
+  pointer-events: none;
+}
+
+button.btn-animated .label {
+  position: relative;
+  z-index: 2;
+  letter-spacing: 0.5px;
+}
+
+button.btn-animated .transition {
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-duration: 500ms;
+  background-color: rgb(40, 16, 177); 
+  border-radius: 9999px;
+  width: 0;
+  height: 0;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+button.btn-animated:hover .transition {
+  width: 14em;
+  height: 14em;
+}
+
+button.btn-animated:hover {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 16px rgba(79, 167, 222, 0.3);
+}
+
+button.btn-animated:active {
+  transform: scale(0.97);
+}
+
+/* ===================================================
+   6. RENTAL VIEW & BOOKING CARD
+   =================================================== */
+.rental-view {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+.rental-view .frame {
+  width: 90%;
+  max-width: 480px;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.rental-view h1 { margin-bottom: 20px; color: #fff; font-size: 2rem; }
+.rental-view label { display: block; margin-bottom: 8px; color: #ddd; text-align: left; width: 100%; }
+
+.rental-view input[type="number"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  font-size: 1rem;
+  outline: none;
+  margin-bottom: 15px;
+}
+
+.rental-view input[type="number"]:focus {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+#priceDisplay {
+  margin: 10px 0 20px;
+  color: var(--accent);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  width: 100%;
+}
+
+.rental-action-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* زر الرجوع للخلف نزلناه عشان ما يغطي على اللوجو */
+.spa-back-nav {
+  position: absolute;
+  top: 100px;
+  left: 6%;
+  z-index: 2;
+  padding: 9px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  color: #ddd;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.spa-back-nav:hover { color: #fff; background: rgba(0, 0, 0, 0.7); }
+
+/* ===================================================
+   7. ABOUT VIEW
+   =================================================== */
+#view-about {
+  padding: 105px 20px 30px;
+  color: #fff;
+  background: #000 url("Cars/Lambo.jpg") no-repeat center center;
+  background-size: cover;
+  text-align: center;
+}
+
+#view-about .glass-card {
+  width: 90%;
+  max-width: 650px;
+  margin: auto;
+  padding: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+#view-about h1 { margin-bottom: 12px; color: #fff; font-size: 1.8rem; }
+#view-about .desc { margin-bottom: 25px; color: #ccc; font-size: 0.95rem; line-height: 1.5; }
+
+#view-about table { width: 100%; margin-bottom: 25px; border-collapse: collapse; }
+#view-about th, #view-about td { padding: 12px; border: 1px solid rgba(255, 255, 255, 0.15); font-size: 0.95rem; text-align: center; }
+#view-about th { color: var(--accent); background: rgba(255, 255, 255, 0.1); }
+#view-about td { color: #eee; background: rgba(255, 255, 255, 0.03); }
+
+.back-btn {
+  display: inline-block;
+  padding: 10px 25px;
+  border-radius: 8px;
+  color: #fff;
+  background: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.back-btn:hover {
+  background: #3a8ebd;
+}
+
+/* ===================================================
+   8. INVOICE VIEW
+   =================================================== */
+#view-invoice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: #000 url("Cars/invoice-bg.jpg") no-repeat center center;
+  background-size: cover;
+}
+
+.invoice {
+  width: min(100%, 520px);
+  padding: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.68);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+}
+
+.invoice h1 { margin-bottom: 8px; text-align: center; }
+.greeting { margin-bottom: 28px; color: #bbb; text-align: center; }
+.details { display: grid; gap: 1px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 10px; }
+.row { display: flex; justify-content: space-between; gap: 20px; padding: 15px 16px; background: rgba(255, 255, 255, 0.08); }
+.label { color: #bbb; }
+.value { color: #fff; font-weight: 700; text-align: right; }
+.total { margin: 24px 0; color: var(--accent); font-size: 1.45rem; font-weight: 700; text-align: center; }
+
+.invoice-actions { display: grid; gap: 10px; }
+.invoice-actions a, .invoice-actions button {
+  width: 100%; padding: 12px 20px; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 8px;
+  color: #fff; background: #111; cursor: pointer; font: inherit; text-align: center; text-decoration: none; transition: all 0.3s ease;
+}
+.invoice-actions a:hover, .invoice-actions button:hover { color: #000; background: #fff; }
+
+/* ===================================================
+   9. RESPONSIVE & PRINT MEDIA
+   =================================================== */
+@media (max-width: 768px) {
+  .site-header { padding: 15px 25px; justify-content: center; flex-direction: column; gap: 15px; }
+  .Logo { font-size: 1.5em; }
+  .navigation { justify-content: center; gap: 15px; }
+  .navigation a:not(.btnLogin-popup) { margin-left: 10px; font-size: 0.9em; }
+  .btnLogin-popup { margin-left: 10px; width: 110px; height: 40px; font-size: 0.95em; }
+  .container2 { margin-top: 120px; }
+  .spa-back-nav { top: 130px; }
+}
+
+@media print {
+  body { background: #fff; }
+  #view-invoice { min-height: 0; padding: 0; background: #fff; }
+  .invoice { color: #000; box-shadow: none; border: 1px solid #ddd; }
+  .invoice-actions { display: none; }
+  .row { background: transparent; border-bottom: 1px solid #ddd; }
+  .label { color: #444; }
+  .value { color: #000; }
+}
